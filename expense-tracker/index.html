@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070809" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Spendly" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Spendly - Expense Tracker: Minimal luxury mobile expense tracker, budgeting, and personal finance analytics." />
+  <title>Spendly - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('spendly_ledger_v1') || localStorage.getItem('veridian_ledger_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.preferences && parsed.preferences.theme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Mobile App View Mount -->
+    <main class="main-content" id="mainContent">
+      <div class="container">
+        <header class="mobile-header">
+          <div id="topHeaderActions" style="margin-left:auto; display:flex; align-items:center; gap:8px;"></div>
+        </header>
+
+        <div id="viewRoot"></div>
+      </div>
+    </main>
+
+    <!-- 5-Tab Bottom Navigation (No center + button) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation"></nav>
+  </div>
+
+  <!-- Modal & Toast Portals -->
+  <div id="modalRoot"></div>
+  <div id="pinRoot"></div>
+  <div class="toast-stack" id="toastRoot" aria-live="polite"></div>
+
+  <script defer src="./src/js/constants.js"></script>
+  <script defer src="./src/js/currency.js"></script>
+  <script defer src="./src/js/calculations.js"></script>
+  <script defer src="./src/js/storage.js"></script>
+  <script defer src="./src/js/ui.js"></script>
+  <script defer src="./src/js/charts.js"></script>
+  <script defer src="./src/js/views/transactionModal.js"></script>
+  <script defer src="./src/js/views/dashboard.js"></script>
+  <script defer src="./src/js/views/transactions.js"></script>
+  <script defer src="./src/js/views/budgets.js"></script>
+  <script defer src="./src/js/views/analytics.js"></script>
+  <script defer src="./src/js/views/profile.js"></script>
+  <script defer src="./src/js/app.js"></script>
+</body>
+</html>
